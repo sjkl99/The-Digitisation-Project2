@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.O.A.D. — The Digitisation Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber: #E8A030;
+    --teal: #2ABFAA;
+    --coral: #D94F3A;
+    --dark: #1A1714;
+    --dark2: #221F1B;
+    --cream: #F5F0E8;
+    --warm-grey: #8C8070;
+    --light-cream: #FAF7F2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(232,160,48,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(42,191,170,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--cream);
+    opacity: 0.5;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.1s forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(52px, 6vw, 86px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.3s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--warm-grey);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.45s forwards;
+  }
+
+  .hero-intro {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    max-width: 480px;
+    border-left: 2px solid var(--amber);
+    padding-left: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-blocks {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 45% 55%;
+  }
+
+  .hero-block-top {
+    background: var(--teal);
+    opacity: 0.15;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%);
+  }
+
+  .hero-block-bottom {
+    background: var(--coral);
+    opacity: 0.2;
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero-number {
+    position: relative;
+    z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(232,160,48,0.07);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-grey);
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--warm-grey);
+  }
+
+  /* ── INTRO BAND ── */
+  .intro-band {
+    background: var(--cream);
+    color: var(--dark);
+    padding: 80px 80px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .intro-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--coral);
+    padding-top: 8px;
+  }
+
+  .intro-text {
+    font-size: 22px;
+    line-height: 1.75;
+    color: var(--dark);
+    font-weight: 300;
+  }
+
+  .intro-text strong {
+    font-weight: 600;
+  }
+
+  /* ── PILLARS STRIP ── */
+  .pillars-strip {
+    background: var(--dark2);
+    border-top: 1px solid rgba(232,160,48,0.2);
+    border-bottom: 1px solid rgba(232,160,48,0.2);
+    padding: 40px 80px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    padding: 0 32px 0 0;
+  }
+
+  .pillar-item:not(:last-child) {
+    border-right: 1px solid rgba(245,240,232,0.1);
+    margin-right: 32px;
+  }
+
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .pillar-text {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.4;
+  }
+
+  .pillar-text strong {
+    display: block;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    background: var(--dark);
+    padding: 100px 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header::after {
+    content: 'DIGITISATION';
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(245,240,232,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+    max-width: 700px;
+  }
+
+  .section-header h2 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  /* ── PROCESS SECTIONS ── */
+  .process-section {
+    padding: 0;
+    border-bottom: 1px solid rgba(245,240,232,0.06);
+  }
+
+  .process-section:nth-child(odd) .process-inner {
+    background: var(--dark);
+  }
+
+  .process-section:nth-child(even) .process-inner {
+    background: var(--dark2);
+  }
+
+  .process-inner {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: 480px;
+  }
+
+  .process-sidebar {
+    padding: 70px 50px 70px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(245,240,232,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .process-sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+  }
+
+  .step-conservation .process-sidebar::before { background: var(--teal); }
+  .step-digitisation .process-sidebar::before { background: var(--amber); }
+  .step-transcription .process-sidebar::before { background: var(--coral); }
+  .step-metadata .process-sidebar::before { background: #9B7FD4; }
+  .step-programming .process-sidebar::before { background: #5BA89E; }
+
+  .process-step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .step-conservation .process-step-num { color: var(--teal); }
+  .step-digitisation .process-step-num { color: var(--amber); }
+  .step-transcription .process-step-num { color: var(--coral); }
+  .step-metadata .process-step-num { color: #9B7FD4; }
+  .step-programming .process-step-num { color: #5BA89E; }
+
+  .process-big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    font-weight: 900;
+    line-height: 0.9;
+    color: rgba(245,240,232,0.04);
+    margin: 16px 0;
+    user-select: none;
+  }
+
+  .process-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .process-content {
+    padding: 70px 80px 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .process-lead {
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .process-body {
+    font-size: 17px;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .process-body p + p {
+    margin-top: 16px;
+  }
+
+  .process-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    color: var(--dark);
+  }
+
+  .step-conservation .tag { background: var(--teal); }
+  .step-digitisation .tag { background: var(--amber); }
+  .step-transcription .tag { background: var(--coral); }
+  .step-metadata .tag { background: #9B7FD4; }
+  .step-programming .tag { background: #5BA89E; }
+
+  /* ── STAT CALLOUT ── */
+  .stat-callout {
+    background: var(--amber);
+    padding: 6px 18px;
+    display: inline-block;
+    color: var(--dark);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    align-self: flex-start;
+  }
+
+  /* ── QUOTE BAND ── */
+  .quote-band {
+    background: var(--dark2);
+    padding: 80px 80px;
+    border-top: 1px solid rgba(232,160,48,0.15);
+    border-bottom: 1px solid rgba(232,160,48,0.15);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    line-height: 0.7;
+    color: var(--amber);
+    opacity: 0.4;
+    font-weight: 900;
+    user-select: none;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+
+  .quote-attribution {
+    margin-top: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  /* ── IMPACT GRID ── */
+  .impact-section {
+    background: var(--dark);
+    padding: 100px 80px;
+  }
+
+  .impact-header {
+    margin-bottom: 60px;
+  }
+
+  .impact-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.15;
+  }
+
+  .impact-header h2 em { color: var(--amber); font-style: italic; }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .impact-card {
+    background: var(--dark2);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .impact-card:hover { background: #2A2620; }
+
+  .impact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  .impact-card:nth-child(1)::before { background: var(--teal); }
+  .impact-card:nth-child(2)::before { background: var(--amber); }
+  .impact-card:nth-child(3)::before { background: var(--coral); }
+  .impact-card:nth-child(4)::before { background: #9B7FD4; }
+  .impact-card:nth-child(5)::before { background: #5BA89E; }
+  .impact-card:nth-child(6)::before { background: var(--amber); }
+
+  .impact-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .impact-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-grey);
+    margin-bottom: 16px;
+  }
+
+  .impact-card-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.65);
+  }
+
+  /* ── JOIN ── */
+  .join-section {
+    background: var(--dark2);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid rgba(232,160,48,0.15);
+  }
+
+  .join-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+
+  .join-left h2 em { color: var(--amber); font-style: italic; }
+
+  .join-left p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .join-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .join-cta {
+    background: var(--amber);
+    color: var(--dark);
+    padding: 20px 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+
+  .join-cta:hover { background: #F0B040; transform: translateY(-2px); }
+
+  .join-funding {
+    padding: 32px;
+    border: 1px solid rgba(232,160,48,0.25);
+    background: rgba(232,160,48,0.04);
+  }
+
+  .join-funding-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-grey);
+    margin-bottom: 12px;
+  }
+
+  .join-funding-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .join-funding-text {
+    font-size: 15px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111009;
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(245,240,232,0.07);
+  }
+
+  .footer-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--amber); }
+
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--warm-grey);
+    text-align: center;
+    max-width: 400px;
+  }
+
+  .footer-org {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-grey);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 80px 40px; }
+    .intro-band { grid-template-columns: 1fr; padding: 60px 40px; gap: 24px; }
+    .pillars-strip { flex-direction: column; padding: 40px; gap: 32px; }
+    .pillar-item { border: none !important; margin: 0 !important; padding: 0 !important; }
+    .process-inner { grid-template-columns: 1fr; }
+    .process-sidebar { padding: 50px 40px 30px; border-right: none; border-bottom: 1px solid rgba(245,240,232,0.07); }
+    .process-content { padding: 40px 40px 60px; }
+    .section-header { padding: 70px 40px 40px; }
+    .section-header::after { display: none; }
+    .quote-band { padding: 60px 40px; grid-template-columns: 40px 1fr; gap: 20px; }
+    .quote-mark { font-size: 70px; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .impact-section { padding: 70px 40px; }
+    .join-section { grid-template-columns: 1fr; gap: 40px; padding: 70px 40px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px; }
+    .footer-org { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-logo">R.O.A.D. — Reclaiming Our Atlantic Destiny</div>
+    <div class="hero-eyebrow">The Digitisation Project</div>
+    <h1 class="hero-title">Preserving<br><em>Millions</em><br>of Voices.</h1>
+    <p class="hero-subtitle">A world-class programme to safeguard Barbados' incomparable archives</p>
+    <p class="hero-intro">
+      R.O.A.D. is a transformative initiative that brings together the systems, people, and infrastructure needed to protect, understand, and share Barbados' rich history. At its heart is a commitment to safeguarding the nation's incomparable archives while creating new spaces and opportunities for Barbadians and the world to engage with this heritage.
+    </p>
+    <div class="hero-scroll">Scroll to explore</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-blocks">
+      <div class="hero-block-top"></div>
+      <div class="hero-block-bottom"></div>
+    </div>
+    <div class="hero-number">400</div>
+  </div>
+</section>
+
+<!-- ── INTRO BAND ── -->
+<section class="intro-band">
+  <div class="intro-label">The Programme</div>
+  <div class="intro-text">
+    Through the development of a <strong>cutting-edge digitisation programme</strong> and the creation of the <strong>Barbados Heritage District</strong>, R.O.A.D. honours the past, empowers the present, and builds a sustainable heritage economy that will resonate globally for generations to come.
+  </div>
+</section>
+
+<!-- ── PILLARS STRIP ── -->
+<div class="pillars-strip">
+  <div class="pillar-item">
+    <div class="pillar-num">01</div>
+    <div class="pillar-text">
+      <strong>World-Class Digitisation</strong>
+      Stabilising, capturing, and transforming fragile archival records into accessible digital collections
+    </div>
+  </div>
+  <div class="pillar-item">
+    <div class="pillar-num">02</div>
+    <div class="pillar-text">
+      <strong>Barbados Heritage District</strong>
+      A purpose-built cultural destination at Newton Plantation — a place of reflection, remembrance, and renewal
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION HEADER ── -->
+<div class="section-header">
+  <div class="section-eyebrow">Five Pillars of the Digitisation Project</div>
+  <h2>From fragile paper<br>to <em>permanent</em> record.</h2>
+</div>
+
+<!-- ── PROCESS: CONSERVATION ── -->
+<article class="process-section step-conservation">
+  <div class="process-inner">
+    <div class="process-sidebar">
+      <div class="process-step-num">Stage 01 / 05</div>
+      <div class="process-big-num">01</div>
+      <div class="process-title">Conservation</div>
+    </div>
+    <div class="process-content">
+      <p class="process-lead">Before a single image is captured, the records must be made safe — for today, and for generations to come.</p>
+      <div class="process-body">
+        <p>Conservation is the essential first step of the Digitisation Project. Barbados holds the largest collection of records documenting Atlantic slave societies outside of Great Britain — spanning nearly 400 years of governance, land, labour, and lived experience. Many of these documents are fragile, damaged, or at imminent risk of permanent loss.</p>
+        <p>Trained Barbadian conservators assess, stabilise, clean, and repair each document using internationally recognised techniques. This physical intervention not only extends the lifespan of irreplaceable originals, but ensures that the subsequent digitisation process captures the records at their best. Conservation is not a preliminary step — it is an ongoing commitment woven throughout the entire programme.</p>
+        <p>The urgency of this work was underscored on 18 June 2024, when a fire sparked by a lightning strike destroyed part of the Black Rock campus, one of the facilities housing the archives. The expertise built through R.O.A.D. enabled a timely salvage operation. Every document matters.</p>
+      </div>
+      <div class="process-tags">
+        <span class="tag">Physical Preservation</span>
+        <span class="tag">Document Repair</span>
+        <span class="tag">Stabilisation</span>
+        <span class="tag">Long-term Stewardship</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ── PROCESS: DIGITISATION ── -->
+<article class="process-section step-digitisation">
+  <div class="process-inner">
+    <div class="process-sidebar">
+      <div class="process-step-num">Stage 02 / 05</div>
+      <div class="process-big-num">02</div>
+      <div class="process-title">Digitisation</div>
+    </div>
+    <div class="process-content">
+      <p class="process-lead">Capturing 400 years of history at imaging standards that exceed the best in the world.</p>
+      <div class="process-body">
+        <p>The Digitisation Project focuses on the work of conservation, preservation, and digitisation. This involves stabilising fragile archival records, capturing them at world-class imaging standards, and transforming them into accessible digital collections for research, education, and public use.</p>
+        <p>The R.O.A.D. digitisation team photographs thousands of pages per day using advanced imaging technology. Every capture is governed by rigorous technical standards for image quality, colour accuracy, resolution, and file management — ensuring the resulting digital collections are interoperable, searchable, and built to last.</p>
+        <p>This urgent work safeguards an estimated 40 million pages of irreplaceable documents, ensuring Barbados' history is preserved and accessible to communities and researchers worldwide. Since inception, the team has created over 100 skilled Barbadian jobs and trained more than 100 individuals in specialist digitisation practice.</p>
+      </div>
+      <div class="stat-callout">40 Million Pages — Estimated Collection Scale</div>
+      <div class="process-tags">
+        <span class="tag">Advanced Imaging</span>
+        <span class="tag">Quality Assurance</span>
+        <span class="tag">Data Governance</span>
+        <span class="tag">International Standards</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ── PROCESS: TRANSCRIPTION ── -->
+<article class="process-section step-transcription">
+  <div class="process-inner">
+    <div class="process-sidebar">
+      <div class="process-step-num">Stage 03 / 05</div>
+      <div class="process-big-num">03</div>
+      <div class="process-title">Transcription</div>
+    </div>
+    <div class="process-content">
+      <p class="process-lead">Turning images into words — restoring the names, stories, and lives written into the record.</p>
+      <div class="process-body">
+        <p>Digitisation alone does not unlock a document's content. Transcription converts the visual image of a handwritten or printed page into structured, searchable text — making it possible for researchers, educators, genealogists, and the public to find and use the information within.</p>
+        <p>The R.O.A.D. transcription programme trains skilled Barbadian transcribers to work with historical documents spanning nearly four centuries. These individuals develop a rare expertise in deciphering historical scripts, archaic language, and period-specific conventions — skills that are in high demand across the global archival and heritage sector.</p>
+        <p>Every mention of every person and event in the archives is being recorded and connected to the extensive social and economic networks that defined the Atlantic world. This painstaking work brings individual lives to the surface — restoring humanity to what were often no more than entries in a ledger.</p>
+      </div>
+      <div class="process-tags">
+        <span class="tag">Historical Transcription</span>
+        <span class="tag">Named Entity Recognition</span>
+        <span class="tag">Genealogical Research</span>
+        <span class="tag">Skills Development</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ── QUOTE ── -->
+<div class="quote-band">
+  <div class="quote-mark">"</div>
+  <div>
+    <p class="quote-text">R.O.A.D.'s data will serve as a platform for Barbadians, and its processes as a template, for citizens, scholars, students, data scientists, and creatives who are inspired by history and informed by a sense of the possible.</p>
+    <p class="quote-attribution">Dr. John Mulligan, LMI — Director of Digital Operations, R.O.A.D.</p>
+  </div>
+</div>
+
+<!-- ── PROCESS: METADATA ── -->
+<article class="process-section step-metadata">
+  <div class="process-inner">
+    <div class="process-sidebar">
+      <div class="process-step-num">Stage 04 / 05</div>
+      <div class="process-big-num">04</div>
+      <div class="process-title">Metadata</div>
+    </div>
+    <div class="process-content">
+      <p class="process-lead">Structured data that makes millions of records discoverable, interoperable, and enduring.</p>
+      <div class="process-body">
+        <p>A digitised image without metadata is a photograph without context. Metadata — the structured information describing what a record is, when it was created, who it concerns, and how it relates to other records — is what transforms a scanned page into a navigable, searchable, and meaningful data resource.</p>
+        <p>R.O.A.D. applies internationally aligned metadata standards to every record processed. This includes the precise classification of document types, dates, places, people, and relationships — building a national data infrastructure that supports new forms of discovery across education, research, policy, genealogy, and the heritage economy.</p>
+        <p>The metadata frameworks developed by R.O.A.D. are designed for long-term interoperability, meaning that the collections can connect with peer institutions and databases globally. This positions Barbados not just as a custodian of its own history, but as a contributor to the wider body of Atlantic and diasporic scholarship.</p>
+      </div>
+      <div class="process-tags">
+        <span class="tag">Structured Data</span>
+        <span class="tag">International Standards</span>
+        <span class="tag">Interoperability</span>
+        <span class="tag">Discovery & Access</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ── PROCESS: PROGRAMMING ── -->
+<article class="process-section step-programming">
+  <div class="process-inner">
+    <div class="process-sidebar">
+      <div class="process-step-num">Stage 05 / 05</div>
+      <div class="process-big-num">05</div>
+      <div class="process-title">Programming</div>
+    </div>
+    <div class="process-content">
+      <p class="process-lead">Building the platforms, tools, and applications that bring the archive to the world.</p>
+      <div class="process-body">
+        <p>The final stage of the Digitisation Project transforms preserved and described collections into active, accessible, and innovative public resources. Programming encompasses the digital systems, platforms, and applications built on top of the archive — enabling new forms of engagement, research, and storytelling.</p>
+        <p>R.O.A.D. applies technology in a deliberate and systematic way, developing digital tools that convert collections into interoperable and searchable datasets while enabling new forms of discovery. This creates the conditions for applications across education, genealogy, creative industries, and policy development — generating lasting economic and cultural value from the heritage data.</p>
+        <p>The systems, standards, and workflows developed through the Programme are designed to be replicable across other institutions over time, establishing a model for how public sector data can be preserved, governed, and applied responsibly — positioning Barbados as a regional leader in the development of public digital knowledge systems.</p>
+      </div>
+      <div class="process-tags">
+        <span class="tag">Digital Platforms</span>
+        <span class="tag">Public Access Tools</span>
+        <span class="tag">Heritage Economy</span>
+        <span class="tag">Replicable Systems</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ── IMPACT ── -->
+<section class="impact-section">
+  <div class="impact-header">
+    <div class="section-eyebrow" style="color:var(--amber); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; margin-bottom:16px;">Why It Matters</div>
+    <h2 class="impact-header" style="font-family:'Playfair Display',serif; font-size:clamp(36px,4vw,52px); font-weight:700; color:var(--cream); line-height:1.15;">The impact of<br><em style="color:var(--amber); font-style:italic;">this work</em> is far-reaching.</h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-card-num">100+</div>
+      <div class="impact-card-label">Jobs Created</div>
+      <div class="impact-card-text">Over 100 skilled Barbadian jobs have been created to date, with the programme scaling rapidly. These are specialist roles in digitisation, conservation, transcription, data management, and research services.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card-num">40M</div>
+      <div class="impact-card-label">Pages to be Preserved</div>
+      <div class="impact-card-text">An estimated 40 million pages of irreplaceable historical documents — the largest collection documenting Atlantic slave societies outside Great Britain — will be safeguarded and made accessible.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card-num">400</div>
+      <div class="impact-card-label">Years of History</div>
+      <div class="impact-card-text">Records spanning nearly four centuries of governance, land, labour, and lived experience — from the landing of the first English ship in 1625 to the present day.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card-num">570</div>
+      <div class="impact-card-label">Interments Identified</div>
+      <div class="impact-card-text">Researchers have identified 570 interments of enslaved individuals at the Newton Plantation Burial Ground — the largest undisturbed cemetery of the enslaved in the Western Hemisphere.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card-num">Global</div>
+      <div class="impact-card-label">Scholarship &amp; Diaspora Access</div>
+      <div class="impact-card-text">Structured digital collections enable genealogists, researchers, educators, and diaspora communities worldwide to access and engage with Barbadian archival heritage.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card-num">150 ac</div>
+      <div class="impact-card-label">Heritage District</div>
+      <div class="impact-card-text">The 150-acre Barbados Heritage District at Newton Plantation will house the Ancestral Memorial, National Performing Arts Centre, National Archives and Museum, and a Spirituality Centre.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLOSING ── -->
+<section class="join-section" style="grid-template-columns: 1fr;">
+  <div class="join-left" style="max-width: 760px;">
+    <h2>Reclaiming<br><em>our destiny.</em></h2>
+    <p>The Barbados Heritage District is not merely a space for the nation's archives — it is a vessel for justice and a beacon of truth for Barbados, the Caribbean, and the world. We are unearthing suppressed histories, amplifying the voices of the silenced, and inspiring future generations to ensure that Barbados takes its rightful place at the centre of the global story of the African diaspora and the fight for freedom.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">R<span>.</span>O<span>.</span>A<span>.</span>D<span>.</span></div>
+  <div class="footer-tagline">"Vision without action is merely a dream. Action without vision is merely passing time. But vision with action can change the world." — Prime Minister Mia Amor Mottley, S.C., M.P.</div>
+  <div class="footer-org">
+    Reclaiming Our Atlantic Destiny<br>
+    Barbados Heritage District<br>
+    road.bb
+  </div>
+</footer>
+
+</body>
+</html>
